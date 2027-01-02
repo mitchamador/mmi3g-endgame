@@ -230,7 +230,7 @@ bool nv_bt_src_read(NvBtSrc *s)
     s->ptr->len = 0;
     a2dp_read_begin();
     if (s->codec == 32)
-        r = nv_bt_latm_read(s, s->file.fp, (unsigned char *)s->ptr->data, 0x10000, &s->ptr->len);
+        r = nv_bt_latm_read(s, s->file.fp, (unsigned char *)s->ptr->data, 0x2000, &s->ptr->len);
     else
         r = s->file.read(s, s->ptr->data, 0x2000, &s->ptr->len);
     if (bt_stop_src == s) {
